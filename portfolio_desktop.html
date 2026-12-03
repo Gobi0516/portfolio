@@ -1,0 +1,711 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gobinath Ehamparam — Software Engineer Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#003A3E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F5257',
+        'on-primary-container': '#C6FAFF',
+        'secondary': '#9B4500',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFDBCA',
+        'on-secondary-container': '#532200',
+        'tertiary': '#50290C',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDBC7',
+        'on-tertiary-container': '#311300',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FBF9F5',
+        'on-background': '#1B1C1A',
+        'surface': '#FBF9F5',
+        'surface-dim': '#DBDAD6',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F3EF',
+        'surface-container': '#EFEEEA',
+        'surface-container-high': '#EAE8E4',
+        'surface-container-highest': '#E4E2DE',
+        'on-surface': '#1B1C1A',
+        'surface-variant': '#DBE4E5',
+        'on-surface-variant': '#404849',
+        'outline': '#707979',
+        'outline-variant': '#C8C6C3',
+        'inverse-surface': '#30312E',
+        'inverse-on-surface': '#F2F0ED',
+        'inverse-primary': '#96D0D6',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col md:flex-row bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Fixed Left Sidebar Navigation (Desktop) -->
+    <aside class="hidden md:flex w-[264px] shrink-0 min-h-[1024px] bg-surface-container-low border-r border-outline-variant flex-col justify-between p-gutter-lg sticky top-0 self-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Identity Block -->
+        <div class="flex flex-col gap-gutter-sm pb-gutter-lg border-b border-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Open to Software Engineering roles" class="inline-block w-2 h-2 rounded-full bg-primary-container shrink-0"></span>
+            <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">SE UNDERGRADUATE</span>
+          </div>
+          <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Gobinath Ehamparam</h2>
+          <p class="font-body text-body-sm text-on-surface-variant flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-base text-on-surface-variant" aria-hidden="true">location_on</span>
+            <span data-design-text-token="body-sm">Kelaniya, Colombo, LK</span>
+          </p>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Portfolio sections" class="flex flex-col gap-gutter-xs">
+          <a href="#overview" class="nav-link flex items-center justify-between px-3 py-2 rounded bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">person</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Overview</span>
+            </span>
+          </a>
+
+          <a href="#industrial-projects" class="nav-link flex items-center justify-between px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">work</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Industrial Projects</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[20px] px-1.5 py-0.5 rounded-sm bg-surface-container-high text-on-surface-variant tabular-nums">
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">3</span>
+            </span>
+          </a>
+
+          <a href="#academic-projects" class="nav-link flex items-center justify-between px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">science</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Academic Projects</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[20px] px-1.5 py-0.5 rounded-sm bg-surface-container-high text-on-surface-variant tabular-nums">
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">2</span>
+            </span>
+          </a>
+
+          <a href="#personal-projects" class="nav-link flex items-center justify-between px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">terminal</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Personal Projects</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[20px] px-1.5 py-0.5 rounded-sm bg-surface-container-high text-on-surface-variant tabular-nums">
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">2</span>
+            </span>
+          </a>
+
+          <a href="#skills-tools" class="nav-link flex items-center justify-between px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">build</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Skills &amp; Tools</span>
+            </span>
+          </a>
+
+          <a href="#education" class="nav-link flex items-center justify-between px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">school</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Education</span>
+            </span>
+          </a>
+
+          <a href="#certificates" class="nav-link flex items-center justify-between px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">workspace_premium</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Certificates</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer Contact -->
+      <div class="flex flex-col gap-gutter-sm pt-gutter-lg border-t border-outline-variant">
+        <a href="mailto:egobinath2001@gmail.com" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">mail</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Contact Gobinath</span>
+        </a>
+        <div class="flex flex-col items-start gap-gutter-xs px-1 pt-1">
+          <span class="font-mono text-mono-sm text-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">GitHub: Gobi0516</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap shrink-0" data-design-text-token="mono-sm">Phone: +94 7408 090 81</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <main class="flex-1 min-w-0 px-gutter-md md:px-gutter-xl py-gutter-lg md:py-section">
+      <div class="max-w-4xl mx-auto flex flex-col gap-section">
+
+        <!-- Section 1: Overview Hero -->
+        <section id="overview" class="flex flex-col gap-gutter-lg pb-section border-b border-outline-variant">
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-md text-secondary" data-design-text-token="mono-md">SOFTWARE ENGINEERING DOSSIER</span>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+              Building structured backend APIs, cloud workflows, and cross-platform apps.
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Software Engineering undergraduate at the University of Kelaniya with a one-year industrial internship at Nilavitech Pty Ltd. Hands-on experience shipping production systems across Spring Boot, Node.js, FastAPI, Next.js, and AWS/GCP.
+            </p>
+          </div>
+
+          <!-- Key Metrics Strip -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">INDUSTRIAL INTERNSHIP</span>
+              <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">1 Year</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Nilavitech Pty Ltd (2025–2026)</span>
+            </div>
+            <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">ACADEMIC STANDING</span>
+              <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">3.23 / 4.0</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">B.Sc. Software Engineering</span>
+            </div>
+            <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">DELIVERED SYSTEMS</span>
+              <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">7 Projects</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Industrial, Academic &amp; Personal</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Industrial Projects -->
+        <section id="industrial-projects" class="flex flex-col gap-gutter-lg">
+          <header class="flex flex-wrap items-end justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">NILAVITECH PTY LTD · SEP 2025 – SEP 2026</span>
+              <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Industrial Projects</h2>
+            </div>
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-secondary-container text-on-secondary-container shrink-0">
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Production</span>
+            </span>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+            <!-- Account360 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 class="font-body text-headline-sm text-on-surface" data-design-text-token="headline-sm">Account360</h3>
+                    <p class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">Financial Accounting System</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-sm shrink-0" data-design-text-token="mono-sm">Industrial</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Parent-child hierarchical ledger aggregating sub-account balances into summary totals with strict ordered transaction history and balance reconciliation.
+                </p>
+                <div class="flex flex-wrap gap-gutter-xs pt-1">
+                  <span data-component-id="badge-tech" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Spring Boot</span></span>
+                  <span data-component-id="badge-tech" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Next.js</span></span>
+                  <span data-component-id="badge-tech" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">AWS</span></span>
+                </div>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Nilavitech Pty Ltd</span>
+                <button onclick="openProjectModal(&#39;Account360&#39;, &#39;Industrial · Nilavitech Pty Ltd&#39;, &#39;Spring Boot, Next.js, AWS&#39;, &#39;Designed a hierarchical parent-child account structure enabling automatic roll-up of sub-account balances. Implemented ordered transaction logging and invariant checks so summary balance cards always match underlying ledger entries.&#39;)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-3 py-1.5 rounded bg-surface-container-lowest text-primary border border-outline-variant hover:bg-surface-container-low hover:border-primary transition-colors duration-state-change ease-state-change shrink-0">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Inspect</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- InvoicePro -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 class="font-body text-headline-sm text-on-surface" data-design-text-token="headline-sm">InvoicePro</h3>
+                    <p class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">Mobile Billing &amp; Quotation App</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-sm shrink-0" data-design-text-token="mono-sm">Industrial</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Cross-platform mobile app streamlining service business billing with pre-job quotations, formal post-job invoices, client records, and automated PDF generation.
+                </p>
+                <div class="flex flex-wrap gap-gutter-xs pt-1">
+                  <span data-component-id="badge-tech" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">FastAPI</span></span>
+                  <span data-component-id="badge-tech" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">React Native</span></span>
+                  <span data-component-id="badge-tech" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">AWS</span></span>
+                </div>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Nilavitech Pty Ltd</span>
+                <button onclick="openProjectModal(&#39;InvoicePro&#39;, &#39;Industrial · Nilavitech Pty Ltd&#39;, &#39;FastAPI, React Native, AWS&#39;, &#39;Built a React Native mobile client backed by Python FastAPI endpoints on AWS. Implemented server-side automated PDF generation for branded quotations and formal invoices alongside persistent client record management.&#39;)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-3 py-1.5 rounded bg-surface-container-lowest text-primary border border-outline-variant hover:bg-surface-container-low hover:border-primary transition-colors duration-state-change ease-state-change shrink-0">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Inspect</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- EmailAutoReply Plugin -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="md:col-span-2 bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 class="font-body text-headline-sm text-on-surface" data-design-text-token="headline-sm">EmailAutoReply Plugin</h3>
+                    <p class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">AI-Powered Gmail Automation · Major Internship Deliverable</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-sm shrink-0" data-design-text-token="mono-sm">Industrial</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Chrome extension and Node.js service deployed to Google Cloud Run (Australia region). Polls Gmail via OAuth and generates context-aware draft replies using Google Gemini AI, iterating from Pub/Sub to a reliable polling architecture.
+                </p>
+                <div class="flex flex-wrap gap-gutter-xs pt-1">
+                  <span data-component-id="badge-tech" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Node.js</span></span>
+                  <span data-component-id="badge-tech" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">GCP Cloud Run</span></span>
+                  <span data-component-id="badge-tech" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Gemini AI</span></span>
+                  <span data-component-id="badge-tech" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Gmail OAuth API</span></span>
+                </div>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Deployed: australia-southeast1</span>
+                <button onclick="openProjectModal(&#39;EmailAutoReply Plugin&#39;, &#39;Industrial · Nilavitech Pty Ltd&#39;, &#39;Node.js, Google Cloud Run, Gemini AI, Chrome Extension&#39;, &#39;Engineered OAuth2 authentication and Gmail API polling on Google Cloud Run (Australia region). Iterated from an initial Pub/Sub design to a deterministic polling architecture for higher delivery reliability, feeding thread context into Gemini AI for draft generation.&#39;)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-3 py-1.5 rounded bg-surface-container-lowest text-primary border border-outline-variant hover:bg-surface-container-low hover:border-primary transition-colors duration-state-change ease-state-change shrink-0">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Inspect</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- Section 3: Academic Projects -->
+        <section id="academic-projects" class="flex flex-col gap-gutter-lg">
+          <header class="flex flex-wrap items-end justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">UNIVERSITY OF KELANIYA · GROUP COURSEWORK</span>
+              <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Academic Projects</h2>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-sm shrink-0" data-design-text-token="mono-sm">2024 – 2025</span>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+            <!-- Fuel Quota Management System -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 class="font-body text-headline-sm text-on-surface" data-design-text-token="headline-sm">Fuel Quota System</h3>
+                    <p class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Jan 2025 · Group Project</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-sm shrink-0" data-design-text-token="mono-sm">Academic</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Replicates a national fuel rationing platform. Spring Boot backend manages vehicle registration, quota allocation, and transaction logs; React Native app handles station QR verification to prevent quota fraud.
+                </p>
+                <div class="flex flex-wrap gap-gutter-xs pt-1">
+                  <span data-component-id="badge-tech" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Spring Boot</span></span>
+                  <span data-component-id="badge-tech" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">React Native</span></span>
+                  <span data-component-id="badge-tech" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">QR Verification</span></span>
+                </div>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">University of Kelaniya</span>
+                <button onclick="openProjectModal(&#39;Fuel Quota Management System&#39;, &#39;Academic · Jan 2025&#39;, &#39;Spring Boot, React Native, MySQL&#39;, &#39;Built RESTful services for vehicle chassis validation, weekly fuel quota resets, and atomic deduction during station QR scans. Designed the React Native attendant scanner for real-time balance checks.&#39;)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-3 py-1.5 rounded bg-surface-container-lowest text-primary border border-outline-variant hover:bg-surface-container-low hover:border-primary transition-colors duration-state-change ease-state-change shrink-0">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Inspect</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Find Your Mechanic -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 class="font-body text-headline-sm text-on-surface" data-design-text-token="headline-sm">Find Your Mechanic</h3>
+                    <p class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Aug 2024 · Group Project</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-sm shrink-0" data-design-text-token="mono-sm">Academic</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Web platform connecting stranded drivers with nearby registered mechanics during vehicle breakdowns using location-based search and a mechanic registration portal.
+                </p>
+                <div class="flex flex-wrap gap-gutter-xs pt-1">
+                  <span data-component-id="badge-tech" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">HTML/CSS</span></span>
+                  <span data-component-id="badge-tech" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">JavaScript</span></span>
+                  <span data-component-id="badge-tech" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">PHP</span></span>
+                </div>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">University of Kelaniya</span>
+                <button onclick="openProjectModal(&#39;Find Your Mechanic&#39;, &#39;Academic · Aug 2024&#39;, &#39;HTML, CSS, JavaScript, PHP, MySQL&#39;, &#39;Implemented location-filtered mechanic discovery, service category matching, and onboarding workflows for independent roadside technicians.&#39;)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-3 py-1.5 rounded bg-surface-container-lowest text-primary border border-outline-variant hover:bg-surface-container-low hover:border-primary transition-colors duration-state-change ease-state-change shrink-0">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Inspect</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- Section 4: Personal Projects -->
+        <section id="personal-projects" class="flex flex-col gap-gutter-lg">
+          <header class="flex flex-wrap items-end justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">INDEPENDENT BUILDS · GITHUB/GOBI0516</span>
+              <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Personal Projects</h2>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-sm shrink-0" data-design-text-token="mono-sm">Open Source</span>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+            <!-- CloudRun Webhook Relay -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 class="font-body text-headline-sm text-on-surface" data-design-text-token="headline-sm">CloudRun Webhook Relay</h3>
+                    <p class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Event Ingestion &amp; Retry Queue</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-sm shrink-0" data-design-text-token="mono-sm">Personal</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Containerized webhook ingestion service with exponential backoff retries, signature verification, and PostgreSQL dead-letter inspection.
+                </p>
+                <div class="flex flex-wrap gap-gutter-xs pt-1">
+                  <span data-component-id="badge-tech" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Node.js</span></span>
+                  <span data-component-id="badge-tech" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Docker</span></span>
+                  <span data-component-id="badge-tech" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">PostgreSQL</span></span>
+                </div>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">github.com/Gobi0516</span>
+                <button onclick="openProjectModal(&#39;CloudRun Webhook Relay&#39;, &#39;Personal · Open Source&#39;, &#39;Node.js, Docker, PostgreSQL&#39;, &#39;Built a resilient webhook receiver packaged as a multi-stage Docker image with HMAC signature validation and PostgreSQL-backed retry scheduling.&#39;)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-3 py-1.5 rounded bg-surface-container-lowest text-primary border border-outline-variant hover:bg-surface-container-low hover:border-primary transition-colors duration-state-change ease-state-change shrink-0">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Inspect</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Campus Sprint Board -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change ease-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 class="font-body text-headline-sm text-on-surface" data-design-text-token="headline-sm">Campus Sprint Board</h3>
+                    <p class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Team Deliverable Tracker</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-sm shrink-0" data-design-text-token="mono-sm">Personal</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Lightweight sprint planner tailored for university engineering teams to track milestones, PR reviews, and module deadlines.
+                </p>
+                <div class="flex flex-wrap gap-gutter-xs pt-1">
+                  <span data-component-id="badge-tech" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">React</span></span>
+                  <span data-component-id="badge-tech" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">FastAPI</span></span>
+                  <span data-component-id="badge-tech" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">MongoDB</span></span>
+                </div>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">github.com/Gobi0516</span>
+                <button onclick="openProjectModal(&#39;Campus Sprint Board&#39;, &#39;Personal · Open Source&#39;, &#39;React, FastAPI, MongoDB&#39;, &#39;Created a fast Kanban and milestone tracker with FastAPI schema validation and MongoDB document storage for academic team coordination.&#39;)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-3 py-1.5 rounded bg-surface-container-lowest text-primary border border-outline-variant hover:bg-surface-container-low hover:border-primary transition-colors duration-state-change ease-state-change shrink-0">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Inspect</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- Section 5: Skills & Technical Skills / Tools -->
+        <section id="skills-tools" class="flex flex-col gap-gutter-lg">
+          <header class="flex items-end justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">ENGINEERING STACK &amp; COMPETENCIES</span>
+              <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Skills &amp; Technical Tools</h2>
+            </div>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-lg" aria-hidden="true">code</span>
+                <h3 class="font-body text-headline-sm text-on-surface" data-design-text-token="headline-sm">Programming Languages</h3>
+              </div>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface" data-design-text-token="mono-sm">Java</span>
+                <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface" data-design-text-token="mono-sm">Python</span>
+                <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface" data-design-text-token="mono-sm">JavaScript</span>
+                <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface" data-design-text-token="mono-sm">C#</span>
+                <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface" data-design-text-token="mono-sm">C</span>
+                <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface" data-design-text-token="mono-sm">PHP</span>
+                <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface" data-design-text-token="mono-sm">HTML</span>
+                <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface" data-design-text-token="mono-sm">CSS</span>
+              </div>
+            </article>
+
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-lg" aria-hidden="true">layers</span>
+                <h3 class="font-body text-headline-sm text-on-surface" data-design-text-token="headline-sm">Frameworks &amp; Libraries</h3>
+              </div>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface" data-design-text-token="mono-sm">Spring Boot</span>
+                <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface" data-design-text-token="mono-sm">FastAPI</span>
+                <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface" data-design-text-token="mono-sm">Node.js</span>
+                <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface" data-design-text-token="mono-sm">React</span>
+                <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface" data-design-text-token="mono-sm">Next.js</span>
+                <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface" data-design-text-token="mono-sm">React Native</span>
+              </div>
+            </article>
+
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-lg" aria-hidden="true">database</span>
+                <h3 class="font-body text-headline-sm text-on-surface" data-design-text-token="headline-sm">Databases</h3>
+              </div>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface" data-design-text-token="mono-sm">PostgreSQL</span>
+                <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface" data-design-text-token="mono-sm">MySQL</span>
+                <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface" data-design-text-token="mono-sm">MongoDB</span>
+              </div>
+            </article>
+
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-lg" aria-hidden="true">cloud</span>
+                <h3 class="font-body text-headline-sm text-on-surface" data-design-text-token="headline-sm">Cloud &amp; Technical Tools</h3>
+              </div>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface" data-design-text-token="mono-sm">AWS</span>
+                <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface" data-design-text-token="mono-sm">GCP</span>
+                <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface" data-design-text-token="mono-sm">Docker</span>
+                <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface" data-design-text-token="mono-sm">GitHub</span>
+                <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface" data-design-text-token="mono-sm">Jira</span>
+                <span class="font-mono text-mono-sm px-2.5 py-1 rounded-sm bg-surface-container border border-outline-variant text-on-surface" data-design-text-token="mono-sm">Confluence</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">CORE COMPETENCIES</span>
+              <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                Critical Thinking · Problem Solving · Teamwork · Time Management · Leadership · Effective Communication
+              </p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs shrink-0 md:text-right">
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">LANGUAGES</span>
+              <p class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Tamil (Fluent) · English (Intermediate) · Sinhala (Basics)</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 6: Education Sector -->
+        <section id="education" class="flex flex-col gap-gutter-lg">
+          <header class="flex items-end justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">ACADEMIC BACKGROUND</span>
+              <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Education Sector</h2>
+            </div>
+          </header>
+
+          <div class="flex flex-col gap-gutter-md">
+            <article class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col md:flex-row md:items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-body text-headline-sm text-on-surface" data-design-text-token="headline-sm">University of Kelaniya</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Bachelor of Software Engineering (4th Year Undergraduate)</p>
+                <p class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">Current GPA: 3.23 / 4.0</p>
+              </div>
+              <span class="font-mono text-mono-sm text-primary bg-surface-variant px-2.5 py-1 rounded-sm shrink-0 self-start tabular-nums" data-design-text-token="mono-sm">2023 – Present</span>
+            </article>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-xs">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-body text-headline-sm text-on-surface" data-design-text-token="headline-sm">Jaffna Hindu College</h3>
+                  <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-sm tabular-nums shrink-0" data-design-text-token="mono-sm">2018 – 2020</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">G.C.E. Advanced Level</p>
+                <p class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">Z-Score: 1.6527 · Results: 1A, 2B</p>
+              </article>
+
+              <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-xs">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-body text-headline-sm text-on-surface" data-design-text-token="headline-sm">Karainagar Hindu College</h3>
+                  <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-sm tabular-nums shrink-0" data-design-text-token="mono-sm">2007 – 2017</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">G.C.E. Ordinary Level</p>
+                <p class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">Results: 9 A&#39;s</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 7: Certificates & Achievements -->
+        <section id="certificates" class="flex flex-col gap-gutter-lg">
+          <header class="flex items-end justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">CREDENTIALS &amp; LEADERSHIP</span>
+              <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Certificates &amp; Achievements</h2>
+            </div>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Software Engineering Internship</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Nilavitech Pty Ltd · Sep 2025 – Sep 2026</p>
+              </div>
+              <span class="material-symbols-outlined text-primary text-lg" aria-hidden="true">verified</span>
+            </div>
+
+            <div data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">National Mathematics Olympiad</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">National Level Participant · 2017</p>
+              </div>
+              <span class="material-symbols-outlined text-primary text-lg" aria-hidden="true">workspace_premium</span>
+            </div>
+
+            <div data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Banking Operations Trainee</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Bank of Ceylon (BOC) · Mar – Sep 2022</p>
+              </div>
+              <span class="material-symbols-outlined text-primary text-lg" aria-hidden="true">verified</span>
+            </div>
+
+            <div data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">SESA &amp; Leo Club Leadership</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Active Member (SESA) · Leo Club (2023–2024)</p>
+              </div>
+              <span class="material-symbols-outlined text-primary text-lg" aria-hidden="true">groups</span>
+            </div>
+          </div>
+
+          <!-- Academic Referees -->
+          <footer class="pt-gutter-lg border-t border-outline-variant flex flex-col md:flex-row md:items-center justify-between gap-gutter-md text-on-surface-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">ACADEMIC REFEREES · UNIVERSITY OF KELANIYA</span>
+              <p class="font-body text-body-sm" data-design-text-token="body-sm">
+                Dr. Nalin Warnajith (Head/Senior Lecturer, SETU) · Dr. (Mrs) I.U. Hewapathirana (Senior Lecturer, SETU)
+              </p>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">egobinath2001@gmail.com</span>
+          </footer>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Architecture Inspection Modal -->
+  <div id="project-modal" class="hidden fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded max-w-lg w-full p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div>
+          <span id="modal-meta" class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm"></span>
+          <h3 id="modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md"></h3>
+        </div>
+        <button onclick="closeProjectModal()" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low hover:border-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant">
+        <span class="font-mono text-mono-sm text-on-surface-variant block mb-1" data-design-text-token="mono-sm">TECH STACK</span>
+        <p id="modal-stack" class="font-mono text-mono-md text-primary" data-design-text-token="mono-md"></p>
+      </div>
+      <p id="modal-desc" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md"></p>
+    </div>
+  </div>
+
+  <script>
+    function openProjectModal(title, meta, stack, desc) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-meta').textContent = meta;
+      document.getElementById('modal-stack').textContent = stack;
+      document.getElementById('modal-desc').textContent = desc;
+      document.getElementById('project-modal').classList.remove('hidden');
+    }
+    function closeProjectModal() {
+      document.getElementById('project-modal').classList.add('hidden');
+    }
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        document.querySelectorAll('.nav-link').forEach(l => {
+          l.classList.remove('bg-primary', 'text-on-primary');
+          l.classList.add('text-on-surface-variant');
+        });
+        link.classList.add('bg-primary', 'text-on-primary');
+        link.classList.remove('text-on-surface-variant');
+      });
+    });
+  </script>
+
+
+</body></html>
