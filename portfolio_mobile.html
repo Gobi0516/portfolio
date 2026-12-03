@@ -1,0 +1,385 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gobinath Ehamparam — Portfolio (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#003A3E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F5257',
+        'on-primary-container': '#C6FAFF',
+        'secondary': '#9B4500',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFDBCA',
+        'on-secondary-container': '#532200',
+        'tertiary': '#50290C',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDBC7',
+        'on-tertiary-container': '#311300',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FBF9F5',
+        'on-background': '#1B1C1A',
+        'surface': '#FBF9F5',
+        'surface-dim': '#DBDAD6',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F3EF',
+        'surface-container': '#EFEEEA',
+        'surface-container-high': '#EAE8E4',
+        'surface-container-highest': '#E4E2DE',
+        'on-surface': '#1B1C1A',
+        'surface-variant': '#DBE4E5',
+        'on-surface-variant': '#404849',
+        'outline': '#707979',
+        'outline-variant': '#C8C6C3',
+        'inverse-surface': '#30312E',
+        'inverse-on-surface': '#F2F0ED',
+        'inverse-primary': '#96D0D6',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Mobile Header with Sidebar Drawer Trigger -->
+    <header class="sticky top-0 z-30 bg-surface-container-low border-b border-outline-variant px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Open to Software Engineering roles" class="inline-block w-2 h-2 rounded-full bg-primary-container shrink-0"></span>
+        <span class="font-headline text-headline-sm text-on-surface truncate" data-design-text-token="headline-sm">Gobinath Ehamparam</span>
+      </div>
+      <button onclick="toggleMobileNav(true)" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low hover:border-primary transition-colors duration-state-change ease-state-change shrink-0">
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Slide-Over Mobile Sidebar Drawer -->
+    <div id="mobile-drawer" class="hidden fixed inset-0 z-50 bg-on-surface/40 flex">
+      <aside class="w-[280px] min-h-[1024px] bg-surface-container-low border-r border-outline-variant p-gutter-lg flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between pb-gutter-md border-b border-outline-variant">
+            <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">NAVIGATION</span>
+            <button onclick="toggleMobileNav(false)" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close navigation menu" class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface-container-lowest text-on-surface">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <nav aria-label="Mobile portfolio sections" class="flex flex-col gap-gutter-xs">
+            <a href="#m-overview" onclick="toggleMobileNav(false)" class="px-3 py-2 rounded bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">Overview</a>
+            <a href="#m-industrial" onclick="toggleMobileNav(false)" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container font-label text-label-md" data-design-text-token="label-md">Industrial Projects (3)</a>
+            <a href="#m-academic" onclick="toggleMobileNav(false)" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container font-label text-label-md" data-design-text-token="label-md">Academic Projects (2)</a>
+            <a href="#m-personal" onclick="toggleMobileNav(false)" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container font-label text-label-md" data-design-text-token="label-md">Personal Projects (2)</a>
+            <a href="#m-skills" onclick="toggleMobileNav(false)" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container font-label text-label-md" data-design-text-token="label-md">Skills &amp; Tools</a>
+            <a href="#m-education" onclick="toggleMobileNav(false)" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container font-label text-label-md" data-design-text-token="label-md">Education</a>
+            <a href="#m-certificates" onclick="toggleMobileNav(false)" class="px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container font-label text-label-md" data-design-text-token="label-md">Certificates</a>
+          </nav>
+        </div>
+        <div class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">egobinath2001@gmail.com</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">+94 7408 090 81</span>
+        </div>
+      </aside>
+      <div class="flex-1" onclick="toggleMobileNav(false)"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="px-gutter-md py-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Overview -->
+      <section id="m-overview" class="flex flex-col gap-gutter-md pb-gutter-lg border-b border-outline-variant">
+        <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">SOFTWARE ENGINEER · KELANIYA, LK</span>
+        <h1 class="font-display text-display-lg-mobile text-on-surface text-balance" data-design-text-token="display-lg-mobile">
+          Building structured backend APIs, cloud workflows, and mobile apps.
+        </h1>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Software Engineering undergraduate at University of Kelaniya with a 1-year internship at Nilavitech Pty Ltd across Spring Boot, Node.js, FastAPI, and AWS/GCP.
+        </p>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">INTERNSHIP</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">1 Year</span>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">CURRENT GPA</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">3.23 / 4.0</span>
+          </div>
+        </div>
+
+        <a href="mailto:egobinath2001@gmail.com" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">mail</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Contact Gobinath</span>
+        </a>
+      </section>
+
+      <!-- Industrial Projects -->
+      <section id="m-industrial" class="flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Industrial Projects</h2>
+          <span class="font-mono text-mono-sm px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container" data-design-text-token="mono-sm">Nilavitech</span>
+        </header>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <h3 class="font-body text-headline-sm text-on-surface" data-design-text-token="headline-sm">Account360</h3>
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">Spring Boot · Next.js</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Hierarchical parent-child accounting system aggregating sub-account balances with strict ordered ledger reconciliation.
+          </p>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <h3 class="font-body text-headline-sm text-on-surface" data-design-text-token="headline-sm">InvoicePro</h3>
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">FastAPI · React Native</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Mobile billing app for service businesses generating pre-job quotations, formal invoices, and automated PDFs on AWS.
+          </p>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <h3 class="font-body text-headline-sm text-on-surface" data-design-text-token="headline-sm">EmailAutoReply Plugin</h3>
+            <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">Node.js · GCP</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            AI-powered Gmail Chrome extension backed by Node.js on Google Cloud Run (Australia) using Gemini AI and OAuth polling.
+          </p>
+        </article>
+      </section>
+
+      <!-- Academic Projects -->
+      <section id="m-academic" class="flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Academic Projects</h2>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">UOK</span>
+        </header>
+
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <h3 class="font-body text-headline-sm text-on-surface" data-design-text-token="headline-sm">Fuel Quota System</h3>
+            <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Jan 2025</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Spring Boot &amp; React Native fuel rationing system with QR verification at stations to prevent quota fraud.
+          </p>
+        </article>
+
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <h3 class="font-body text-headline-sm text-on-surface" data-design-text-token="headline-sm">Find Your Mechanic</h3>
+            <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Aug 2024</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            PHP &amp; JavaScript web platform connecting drivers with nearby registered mechanics during breakdowns.
+          </p>
+        </article>
+      </section>
+
+      <!-- Personal Projects -->
+      <section id="m-personal" class="flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Personal Projects</h2>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Gobi0516</span>
+        </header>
+
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+          <h3 class="font-body text-headline-sm text-on-surface" data-design-text-token="headline-sm">CloudRun Webhook Relay</h3>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Dockerized Node.js webhook ingestion service with exponential retry scheduling and PostgreSQL dead-letter logging.
+          </p>
+        </article>
+
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+          <h3 class="font-body text-headline-sm text-on-surface" data-design-text-token="headline-sm">Campus Sprint Board</h3>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            React + FastAPI milestone tracker built for university engineering teams to manage module deliverables.
+          </p>
+        </article>
+      </section>
+
+      <!-- Skills & Technical Tools -->
+      <section id="m-skills" class="flex flex-col gap-gutter-md">
+        <header class="border-b border-outline-variant pb-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Skills &amp; Technical Tools</h2>
+        </header>
+
+        <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+          <div>
+            <span class="font-mono text-mono-sm text-on-surface-variant block mb-2" data-design-text-token="mono-sm">LANGUAGES &amp; FRAMEWORKS</span>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="font-mono text-mono-sm px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant" data-design-text-token="mono-sm">Java</span>
+              <span class="font-mono text-mono-sm px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant" data-design-text-token="mono-sm">Python</span>
+              <span class="font-mono text-mono-sm px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant" data-design-text-token="mono-sm">Spring Boot</span>
+              <span class="font-mono text-mono-sm px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant" data-design-text-token="mono-sm">FastAPI</span>
+              <span class="font-mono text-mono-sm px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant" data-design-text-token="mono-sm">Node.js</span>
+              <span class="font-mono text-mono-sm px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant" data-design-text-token="mono-sm">React / Next.js</span>
+              <span class="font-mono text-mono-sm px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant" data-design-text-token="mono-sm">React Native</span>
+            </div>
+          </div>
+          <div>
+            <span class="font-mono text-mono-sm text-on-surface-variant block mb-2" data-design-text-token="mono-sm">DATABASES &amp; CLOUD TOOLS</span>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="font-mono text-mono-sm px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant" data-design-text-token="mono-sm">PostgreSQL</span>
+              <span class="font-mono text-mono-sm px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant" data-design-text-token="mono-sm">MySQL</span>
+              <span class="font-mono text-mono-sm px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant" data-design-text-token="mono-sm">MongoDB</span>
+              <span class="font-mono text-mono-sm px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant" data-design-text-token="mono-sm">AWS</span>
+              <span class="font-mono text-mono-sm px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant" data-design-text-token="mono-sm">GCP</span>
+              <span class="font-mono text-mono-sm px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant" data-design-text-token="mono-sm">Docker</span>
+              <span class="font-mono text-mono-sm px-2 py-0.5 rounded-sm bg-surface-container border border-outline-variant" data-design-text-token="mono-sm">Jira</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education Sector -->
+      <section id="m-education" class="flex flex-col gap-gutter-md">
+        <header class="border-b border-outline-variant pb-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Education Sector</h2>
+        </header>
+
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <h3 class="font-body text-headline-sm text-on-surface" data-design-text-token="headline-sm">University of Kelaniya</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">B.Sc. Software Engineering · 2023 – Present</p>
+          <p class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">GPA: 3.23 / 4.0</p>
+        </article>
+
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <h3 class="font-body text-headline-sm text-on-surface" data-design-text-token="headline-sm">Jaffna Hindu College</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">G.C.E. A/L (2018–2020) · Z-Score: 1.6527 (1A, 2B)</p>
+        </article>
+
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <h3 class="font-body text-headline-sm text-on-surface" data-design-text-token="headline-sm">Karainagar Hindu College</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">G.C.E. O/L (2007–2017) · 9 A&#39;s</p>
+        </article>
+      </section>
+
+      <!-- Certificates -->
+      <section id="m-certificates" class="flex flex-col gap-gutter-md pb-gutter-lg">
+        <header class="border-b border-outline-variant pb-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Certificates &amp; Achievements</h2>
+        </header>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h3 class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Nilavitech Internship</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Sep 2025 – Sep 2026</p>
+            </div>
+            <span class="material-symbols-outlined text-primary text-lg" aria-hidden="true">verified</span>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h3 class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">National Math Olympiad</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">National Participant · 2017</p>
+            </div>
+            <span class="material-symbols-outlined text-primary text-lg" aria-hidden="true">workspace_premium</span>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h3 class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Bank of Ceylon Trainee</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Mar – Sep 2022</p>
+            </div>
+            <span class="material-symbols-outlined text-primary text-lg" aria-hidden="true">verified</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function toggleMobileNav(open) {
+      const drawer = document.getElementById('mobile-drawer');
+      if (open) {
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+  </script>
+
+
+</body></html>
